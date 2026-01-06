@@ -19,7 +19,7 @@ products.forEach((product) => {
       <div class="product-price">$${(product.priceCents / 100).toFixed(2)}</div>
 
       <div class="product-quantity-container">
-        <select>
+        <select class="js-quantity-selector-${product.id}">
           <option selected value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
@@ -40,7 +40,7 @@ products.forEach((product) => {
         Added
       </div>
 
-      <button class="js-add-to-cart-button add-to-cart-button button-primary">
+      <button class="js-add-to-cart-button add-to-cart-button button-primary" data-product-id="${product.id}">
         Add to Cart
       </button>
     </div>
@@ -49,3 +49,43 @@ products.forEach((product) => {
 
 document.querySelector(".js-products-grid")
   .innerHTML = productsHTML;
+
+document.querySelectorAll('.js-add-to-cart-button')
+  .forEach((button) => {
+    button.addEventListener("click", () => {
+      const productId = button.dataset.productId;
+
+      let matchingItem;
+
+      cart.forEach((cartItem) => {
+        if (productId === cartItem.productId) {
+          matchingItem = cartItem;
+        }
+      });
+
+      if (matchingItem) {
+        const quantity = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
+        matchingItem.quantity += quantity;
+      } else {
+        const quantity = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
+        cart.push({
+          productId,
+          quantity
+        })
+      }
+
+      updateCartQuantity();
+    })
+  })
+
+
+function updateCartQuantity() {
+  let cartQuantity = 0;
+
+  cart.forEach((item) => {
+    cartQuantity += item.quantity;
+  })
+
+  document.querySelector('.cart-quantity').innerHTML = cartQuantity;
+}
+
