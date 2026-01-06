@@ -53,7 +53,7 @@ document.querySelector(".js-products-grid")
 document.querySelectorAll('.js-add-to-cart-button')
   .forEach((button) => {
     button.addEventListener("click", () => {
-      const productId = button.dataset.productId;
+      const {productId} = button.dataset;
 
       let matchingItem;
 
