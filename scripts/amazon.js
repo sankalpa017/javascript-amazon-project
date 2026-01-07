@@ -64,7 +64,6 @@ document.querySelectorAll('.js-add-to-cart-button')
     })
   })
 
-
 function updateCartQuantity() {
   let cartQuantity = 0;
 
@@ -74,6 +73,8 @@ function updateCartQuantity() {
 
   document.querySelector('.cart-quantity').innerHTML = cartQuantity;
 }
+
+updateCartQuantity();
 
 let timeoutId;
 
