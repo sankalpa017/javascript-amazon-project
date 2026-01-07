@@ -57,7 +57,7 @@ document.querySelectorAll('.js-add-to-cart-button')
   .forEach((button) => {
     button.addEventListener("click", () => {
       const {productId} = button.dataset;
-      
+
       addToCart(productId);
       displayAddedToCart(productId);
       updateCartQuantity();
@@ -78,7 +78,7 @@ function updateCartQuantity() {
 let timeoutId;
 
 function displayAddedToCart(productId) {
-  displayElement = document.querySelector(`.js-added-to-cart-${productId}`);
+  const displayElement = document.querySelector(`.js-added-to-cart-${productId}`);
   
   displayElement.classList.add('added-to-cart-on');
   
