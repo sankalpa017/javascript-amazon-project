@@ -1,4 +1,4 @@
-import {cart, removeCartItem} from '../data/cart.js';
+import {cart, removeCartItem, calculateCartQuantity} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 
@@ -99,12 +99,16 @@ function renderCartSummary() {
   document.querySelectorAll('.js-delete-quantity-link')
     .forEach((link) => {
       link.addEventListener('click', () => {
-        const {productId} = link.dataset;
-        
-        removeCartItem(productId);
-        renderCartSummary();
-      })
+      const {productId} = link.dataset;
+      
+      removeCartItem(productId);
+      renderCartSummary();
     })
+  })
+  
+  const cartQuantity = calculateCartQuantity();
+
+  document.querySelector('.js-return-to-home-link').innerHTML = `${cartQuantity} Items`;
 }
 
 renderCartSummary();
