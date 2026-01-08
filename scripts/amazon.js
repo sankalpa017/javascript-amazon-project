@@ -61,26 +61,33 @@ function renderHomePage() {
 
         addToCart(productId);
         displayAddedToCart(productId);
-        renderHomePage();
+        updateHeaderCartQuantity();
       });
   });
-
-  const cartQuantity = calculateCartQuantity();
-
-  document.querySelector('.cart-quantity').innerHTML = cartQuantity;
 };
 
 renderHomePage();
+updateHeaderCartQuantity();
 
-let timeoutId;
+let timeoutIds = {};
 
 function displayAddedToCart(productId) {
   const displayElement = document.querySelector(`.js-added-to-cart-${productId}`);
   
   displayElement.classList.add('added-to-cart-on');
+
+  if (timeoutIds[productId]) {
+    clearTimeout(timeoutIds[productId]);
+  }
   
-  clearTimeout(timeoutId);
-  timeoutId = setTimeout(() => {
+  timeoutIds[productId] = setTimeout(() => {
     displayElement.classList.remove('added-to-cart-on')
+    delete timeoutIds[productId];
   }, 2000);
+}
+
+function updateHeaderCartQuantity() {
+  const cartQuantity = calculateCartQuantity();
+
+  document.querySelector('.cart-quantity').innerHTML = cartQuantity;
 }
