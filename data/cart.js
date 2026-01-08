@@ -57,3 +57,16 @@ export function calculateCartQuantity() {
 
   return cartQuantity;
 }
+
+export function updateCartQuantity(productId, quantity) {
+  let matchedItem;
+
+  cart.forEach((cartItem) => {
+    if (productId === cartItem.productId) {
+      matchedItem = cartItem;
+    }   
+  })
+
+  matchedItem.quantity = quantity;
+  saveToLocalStorage();
+}

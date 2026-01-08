@@ -1,7 +1,7 @@
 import {cart, addToCart, calculateCartQuantity} from '../data/cart.js';
 import {products} from '../data/products.js'
 
-function displayHomePage() {
+function renderHomePage() {
   let productsHTML = '';
 
   products.forEach((product) => {
@@ -61,7 +61,7 @@ function displayHomePage() {
 
         addToCart(productId);
         displayAddedToCart(productId);
-        displayHomePage();
+        renderHomePage();
       });
   });
 
@@ -70,7 +70,7 @@ function displayHomePage() {
   document.querySelector('.cart-quantity').innerHTML = cartQuantity;
 };
 
-displayHomePage();
+renderHomePage();
 
 let timeoutId;
 

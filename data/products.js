@@ -678,3 +678,14 @@ export const products = [
     priceCents: 700,
   }
 ];
+
+export function findProduct(productId) {
+  let matchedItem;
+  products.forEach((product) => {
+    if (product.id === productId) {
+      matchedItem = product;
+    }
+  });
+
+  return matchedItem;
+}
