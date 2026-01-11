@@ -3,6 +3,8 @@ import {findProduct} from '../../data/products.js';
 import formatCurrency from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions} from '../../data/deliveryOptions.js';
+import {renderPaymentSummary} from './paymentSummary.js';
+import {renderCheckoutHeader} from './checkoutHeader.js';
 
 export function renderOrderSummary() {
   let cartHTML = '';
@@ -116,13 +118,11 @@ export function renderOrderSummary() {
       
       removeCartItem(productId);
       renderOrderSummary();
+      renderPaymentSummary();
+      renderCheckoutHeader();
     })
   })
   
-  const cartQuantity = calculateCartQuantity();
-
-  document.querySelector('.js-return-to-home-link').innerHTML = `${cartQuantity} Items`;
-
   document.querySelectorAll('.js-update-quantity-link')
     .forEach((updateLink) => {
       updateLink.addEventListener('click', () => {
@@ -146,6 +146,8 @@ export function renderOrderSummary() {
         if (cartQuantity > 0) {
           updateCartQuantity(productId, cartQuantity)
           renderOrderSummary();
+          renderPaymentSummary();
+          renderCheckoutHeader();
         } else {
           alert('Please provide a valid quantity');
         }
@@ -158,6 +160,7 @@ export function renderOrderSummary() {
       deliveryOption.addEventListener('click', () => {
         updateDeliveryId(productId, deliveryId);
         renderOrderSummary();
+        renderPaymentSummary();
       })
     })
 }
