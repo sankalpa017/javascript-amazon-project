@@ -2,7 +2,7 @@ import {cart, removeCartItem, calculateCartQuantity, updateCartQuantity, updateD
 import {findProduct} from '../../data/products.js';
 import formatCurrency from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import {deliveryOptions} from '../../data/deliveryOptions.js';
+import {deliveryOptions, calculateDeliveryDate} from '../../data/deliveryOptions.js';
 import {renderPaymentSummary} from './paymentSummary.js';
 import {renderCheckoutHeader} from './checkoutHeader.js';
 
@@ -23,9 +23,7 @@ export function renderOrderSummary() {
       }
     })
 
-    const today = dayjs();
-    const deliveryDate = today.add(deliveryOption.days, 'days');
-    const dateString = deliveryDate.format('dddd, MMMM D')
+    const dateString = calculateDeliveryDate(deliveryOption);
 
     cartHTML += `
     <div class="js-cart-item-container-${productId} cart-item-container">
@@ -76,11 +74,9 @@ export function renderOrderSummary() {
 
   function generateDeliveryOptionsHTML(matchedItem, cartItem) {
     let generatedHTML = '';
-    const today = dayjs();
 
     deliveryOptions.forEach((option) => {
-      const deliveryDate = today.add(option.days, 'days');
-      const dateString = deliveryDate.format('dddd, MMMM D')
+      const dateString = calculateDeliveryDate(option);
       const costString = option.priceCents === 0 
         ? 'FREE '
         : `$${formatCurrency(option.priceCents)}-`
