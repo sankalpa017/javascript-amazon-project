@@ -26,7 +26,7 @@ export function renderOrderSummary() {
     const dateString = calculateDeliveryDate(deliveryOption);
 
     cartHTML += `
-    <div class="js-cart-item-container-${productId} cart-item-container">
+    <div class="js-cart-item-container-${productId} js-cart-item-container cart-item-container">
       <div class="delivery-date">
         Delivery date: ${dateString}
       </div>
@@ -36,13 +36,13 @@ export function renderOrderSummary() {
           src="${matchedItem.image}">
 
         <div class="cart-item-details">
-          <div class="product-name">
+          <div class="js-product-name-${matchedItem.id} product-name">
             ${matchedItem.name}
           </div>
-          <div class="product-price">
+          <div class="js-product-price-${matchedItem.id} product-price">
             $${formatCurrency(matchedItem.priceCents)}
           </div>
-          <div class="product-quantity">
+          <div class="js-product-quantity-${matchedItem.id} product-quantity">
             <span>
               Quantity: <span class="quantity-label">${cartItem.quantity}</span>
             </span>
@@ -53,7 +53,7 @@ export function renderOrderSummary() {
             <span class="js-save-quantity-link save-quantity-link link-primary" data-product-id="${productId}">
               Save
             </span>
-            <span class="delete-quantity-link link-primary js-delete-quantity-link" data-product-id="${productId}">
+            <span class="delete-quantity-link link-primary js-delete-quantity-link js-delete-quantity-link-${productId}" data-product-id="${productId}">
               Delete
             </span>
           </div>
@@ -86,8 +86,8 @@ export function renderOrderSummary() {
         : false;
       generatedHTML += 
         `
-        <div class="js-delivery-option delivery-option" data-product-id="${matchedItem.id}" data-delivery-id="${option.id}">
-          <input type="radio" 
+        <div class="js-delivery-option-${matchedItem.id}-${option.id} js-delivery-option delivery-option" data-product-id="${matchedItem.id}" data-delivery-id="${option.id}">
+          <input class="js-delivery-option-input-${matchedItem.id}-${option.id}" type="radio" 
             ${isChecked ? 'checked' : ''}
             class="delivery-option-input"
             name="delivery-option-${matchedItem.id}"

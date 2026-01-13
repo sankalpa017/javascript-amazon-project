@@ -12,4 +12,12 @@ describe('Test suite: FormatCurrency', () => {
   it('rounds to nearest cent', () => {
     expect(formatCurrency(2000.5)).toMatch('20.01');
   })
+
+  it('rounds down to nearest cent', () => {
+    expect(formatCurrency(2000.4)).toMatch('20.00');
+  })
+
+  it('works with negative number', () => {
+    expect(formatCurrency(-1935)).toMatch('-19.35');
+  })
 })

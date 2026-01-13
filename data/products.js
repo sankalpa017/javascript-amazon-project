@@ -1,3 +1,14 @@
+export function findProduct(productId) {
+  let matchedItem;
+  products.forEach((product) => {
+    if (product.id === productId) {
+      matchedItem = product;
+    }
+  });
+
+  return matchedItem;
+}
+
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -678,14 +689,3 @@ export const products = [
     priceCents: 700,
   }
 ];
-
-export function findProduct(productId) {
-  let matchedItem;
-  products.forEach((product) => {
-    if (product.id === productId) {
-      matchedItem = product;
-    }
-  });
-
-  return matchedItem;
-}

@@ -1,3 +1,5 @@
+import {findDeliveryOption} from './deliveryOptions.js';
+
 export let cart;
 
 loadCart();
@@ -17,7 +19,7 @@ export function loadCart() {
   ]
 }
 
-export function addToCart(productId) {
+export function addToCart(productId, quantity=1) {
   let matchingItem;
 
   cart.forEach((cartItem) => {
@@ -27,10 +29,8 @@ export function addToCart(productId) {
   });
 
   if (matchingItem) {
-    const quantity = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
     matchingItem.quantity += quantity;
   } else {
-    const quantity = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
     cart.push({
       productId,
       quantity,
@@ -81,14 +81,22 @@ export function updateCartQuantity(productId, quantity) {
 }
 
 export function updateDeliveryId(productId, deliveryId) {
+  const deliveryOption = findDeliveryOption(deliveryId);
+  if (!deliveryOption) {
+    return;
+  }
+  
   let matchedItem;
-
   cart.forEach((cartItem) => {
     if (productId === cartItem.productId) {
       matchedItem = cartItem;
     }   
   })
 
-  matchedItem.deliveryId = deliveryId;
-  saveToLocalStorage();
+  if (matchedItem) {
+    matchedItem.deliveryId = deliveryId;
+    saveToLocalStorage();
+  } else {
+    return;
+  }
 }
