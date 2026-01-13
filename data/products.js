@@ -1,3 +1,5 @@
+import formatCurrency from '../scripts/utils/money.js';
+
 export function findProduct(productId) {
   let matchedItem;
   products.forEach((product) => {
@@ -7,6 +9,30 @@ export function findProduct(productId) {
   });
 
   return matchedItem;
+}
+
+class Product {
+  id;
+  image;
+  name;
+  rating;
+  priceCents;
+
+  constructor(productDetails) {
+    this.id = productDetails.id;
+    this.image = productDetails.image;
+    this.name = productDetails.name;
+    this.rating = productDetails.rating;
+    this.priceCents = productDetails.priceCents;
+  }
+
+  generateRatingUrl() {
+    return `images/ratings/rating-${(this.rating.stars * 10)}.png`;
+  }
+
+  generatePrice() {
+    return `$${formatCurrency(this.priceCents)}`;
+  }
 }
 
 export const products = [
@@ -688,4 +714,6 @@ export const products = [
     },
     priceCents: 700,
   }
-];
+].map((productDetails) => {
+  return new Product(productDetails);
+});
