@@ -1,4 +1,4 @@
-import {addToCart, cart, loadCart, removeCartItem, updateDeliveryId} from '../../data/cart.js';
+import {addToCart, cart, loadFromStorage, removeCartItem, updateDeliveryId} from '../../data/cart.js';
 
 describe('test suite: addToCart', () => {
   const productId = 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6';
@@ -14,7 +14,7 @@ describe('test suite: addToCart', () => {
         deliveryId: '1'
       }]);
     });
-    loadCart();
+    loadFromStorage();
 
     addToCart(productId);
     expect(cart.length).toEqual(1);
@@ -33,7 +33,7 @@ describe('test suite: addToCart', () => {
     spyOn(localStorage, 'getItem').and.callFake(() => {
       return JSON.stringify([]);
     });
-    loadCart();
+    loadFromStorage();
 
     addToCart('e43638ce-6aa0-4b85-b27f-e1d07eb678c6');
     expect(cart.length).toEqual(1);
@@ -68,7 +68,7 @@ describe('test suite: removeCartItem', () => {
       }
       ]);
     });
-    loadCart();
+    loadFromStorage();
   });
 
   it('removes product that is in the cart', () => {
@@ -129,7 +129,7 @@ describe('test suite: updateDeliveryId', () => {
       }
       ]);
     });
-    loadCart();
+    loadFromStorage();
   })
 
   it('updates delivery id', () => {

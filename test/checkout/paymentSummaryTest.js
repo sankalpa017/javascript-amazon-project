@@ -1,7 +1,14 @@
 import {renderPaymentSummary} from '../../scripts/checkout/paymentSummary.js';
-import {loadCart} from '../../data/cart.js';
+import {loadFromStorage} from '../../data/cart.js';
+import {loadProducts} from '../../data/products.js';
 
 describe('test suite: renderPaymentSummary', () => {
+  beforeAll((done) => {
+      loadProducts(() => {
+        done();
+      });
+  });
+
   beforeEach(() => {
     document.querySelector('.js-test-container').innerHTML =
     `
@@ -23,7 +30,7 @@ describe('test suite: renderPaymentSummary', () => {
       }
       ]);
     });
-    loadCart();
+    loadFromStorage();
     renderPaymentSummary();
   })
 

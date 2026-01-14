@@ -2,9 +2,9 @@ import {findDeliveryOption} from './deliveryOptions.js';
 
 export let cart;
 
-loadCart();
+loadFromStorage();
 
-export function loadCart() {
+export function loadFromStorage() {
   cart = JSON.parse(localStorage.getItem('cart')) || [
   {
     productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
@@ -99,4 +99,16 @@ export function updateDeliveryId(productId, deliveryId) {
   } else {
     return;
   }
+}
+
+export function loadCart(fun) {
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener('load', () => {
+    console.log(xhr.response);
+    fun();
+  })  
+
+  xhr.open('GET', 'https://supersimplebackend.dev/cart');
+  xhr.send();
 }
