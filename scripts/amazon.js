@@ -1,5 +1,7 @@
 import {cart, addToCart, calculateCartQuantity} from '../data/cart.js';
-import {products} from '../data/products.js'
+import {products, loadProducts} from '../data/products.js'
+
+loadProducts(renderHomePage);
 
 function renderHomePage() {
   let productsHTML = '';
@@ -66,30 +68,34 @@ function renderHomePage() {
         updateHeaderCartQuantity();
       });
   });
+
+  let timeoutIds = {};
+
+  function displayAddedToCart(productId) {
+    const displayElement = document.querySelector(`.js-added-to-cart-${productId}`);
+    
+    displayElement.classList.add('added-to-cart-on');
+
+    if (timeoutIds[productId]) {
+      clearTimeout(timeoutIds[productId]);
+    }
+    
+    timeoutIds[productId] = setTimeout(() => {
+      displayElement.classList.remove('added-to-cart-on')
+      delete timeoutIds[productId];
+    }, 2000);
+  }
+
+  function updateHeaderCartQuantity() {
+    const cartQuantity = calculateCartQuantity();
+
+    document.querySelector('.cart-quantity').innerHTML = cartQuantity;
+  }
+
+  updateHeaderCartQuantity();
 };
 
 renderHomePage();
-updateHeaderCartQuantity();
 
-let timeoutIds = {};
 
-function displayAddedToCart(productId) {
-  const displayElement = document.querySelector(`.js-added-to-cart-${productId}`);
-  
-  displayElement.classList.add('added-to-cart-on');
 
-  if (timeoutIds[productId]) {
-    clearTimeout(timeoutIds[productId]);
-  }
-  
-  timeoutIds[productId] = setTimeout(() => {
-    displayElement.classList.remove('added-to-cart-on')
-    delete timeoutIds[productId];
-  }, 2000);
-}
-
-function updateHeaderCartQuantity() {
-  const cartQuantity = calculateCartQuantity();
-
-  document.querySelector('.cart-quantity').innerHTML = cartQuantity;
-}
