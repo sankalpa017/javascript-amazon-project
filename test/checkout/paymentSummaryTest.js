@@ -1,13 +1,13 @@
 import {renderPaymentSummary} from '../../scripts/checkout/paymentSummary.js';
 import {loadFromStorage} from '../../data/cart.js';
-import {loadProducts} from '../../data/products.js';
+import {loadProducts, loadProductsFetch} from '../../data/products.js';
 
 describe('test suite: renderPaymentSummary', () => {
   beforeAll((done) => {
-      loadProducts(() => {
-        done();
-      });
-  });
+    loadProductsFetch().then(() => {
+      done();
+    })
+  })
 
   beforeEach(() => {
     document.querySelector('.js-test-container').innerHTML =
