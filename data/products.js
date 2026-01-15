@@ -82,9 +82,13 @@ export class Appliance extends Product {
 export let products = [];
 
 export function loadProductsFetch() {
-  const promise = fetch('https://supersimplebackend.dev/products').then((response) => {
+  const promise = fetch(`
+    https://supersimplebackend.dev/products
+    `)
+  .then((response) => {
     return response.json();
-  }).then((productDetails) => {
+  })
+  .then((productDetails) => {
     products = productDetails.map((productDetails) => {
       if (productDetails.type === 'clothing') {
         return new Clothing(productDetails);
@@ -96,6 +100,9 @@ export function loadProductsFetch() {
     });
     console.log('Products Loaded')
   })
+  /*.catch(() => {
+    console.log('couldnot load products')
+  })*/
 
   return promise;
 }

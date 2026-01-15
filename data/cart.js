@@ -109,6 +109,10 @@ export function loadCart(fun) {
     fun();
   })  
 
+  /*xhr.addEventListener('error', () => {
+    console.log('couldnot load cart')
+  })*/
+
   xhr.open('GET', 'https://supersimplebackend.dev/cart');
   xhr.send();
 }

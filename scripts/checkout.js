@@ -7,7 +7,31 @@ import {renderCheckoutHeader} from './checkout/checkoutHeader.js'
 import {loadProducts, loadProductsFetch} from '../data/products.js'
 import {loadCart} from '../data/cart.js'
  
+async function loadPage() {
+  try{
+    // throw 'error1';
+    await loadProductsFetch();
 
+    const value = await new Promise((resolve, reject) => {
+      loadCart(() => {
+        // reject('error3')
+        resolve('value3')
+      })
+    })/*.catch(() => {
+      console.log('Error');
+    })*/
+
+    renderOrderSummary();
+    renderPaymentSummary();
+  } catch (error) {
+    console.log('Unexpected error. Please try again later.')
+  }
+}
+
+loadPage();
+
+
+/*
 Promise.all([
   loadProductsFetch(),
   new Promise((resolve) => {
@@ -21,6 +45,7 @@ Promise.all([
   renderPaymentSummary();
   renderCheckoutHeader();
 })
+*/
 
 /*
 new Promise((resolve) => {
