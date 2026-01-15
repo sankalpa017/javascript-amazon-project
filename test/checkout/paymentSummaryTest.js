@@ -3,10 +3,8 @@ import {loadFromStorage} from '../../data/cart.js';
 import {loadProducts, loadProductsFetch} from '../../data/products.js';
 
 describe('test suite: renderPaymentSummary', () => {
-  beforeAll((done) => {
-    loadProductsFetch().then(() => {
-      done();
-    })
+  beforeAll(async () => {
+    await loadProductsFetch();
   })
 
   beforeEach(() => {

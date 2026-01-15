@@ -101,6 +101,18 @@ export function updateDeliveryId(productId, deliveryId) {
   }
 }
 
+export async function loadCartFetch() {
+  try{
+    const response = await fetch('https://supersimplebackend.dev/cart');
+
+    const text = await response.text();
+
+    console.log(text);
+  } catch (error) {
+    console.log('Error loading cart')
+  }
+}
+
 export function loadCart(fun) {
   const xhr = new XMLHttpRequest();
 
