@@ -100,9 +100,9 @@ export function loadProductsFetch() {
     });
     console.log('Products Loaded')
   })
-  /*.catch(() => {
+  .catch(() => {
     console.log('couldnot load products')
-  })*/
+  })
 
   return promise;
 }
@@ -122,7 +122,11 @@ export function loadProducts(fun) {
     });
     console.log('Products Loaded')
     fun();
-  })  
+  }) 
+
+  xhr.addEventListener('error', (error) => {
+    console.log('couldnot load products');
+  })
 
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
